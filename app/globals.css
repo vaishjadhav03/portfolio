@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #2B1033; --surface: #3E1A4A; --ink: #FFF3E6; --muted: #D3BCD9; --line: #5E3670; --kt: #FF7A1A; --fl: #FFB066;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-line: var(--line); --color-kt: var(--kt); --color-fl: var(--fl);
+  --font-display: var(--nf-display), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--nf-body), "Segoe UI", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* hero entrance, starts after the intro lifts */
+  --animate-hero-pill: up .8s 3.8s cubic-bezier(.2,.8,.2,1) both;
+  --animate-hero-h1: up .8s 3.95s cubic-bezier(.2,.8,.2,1) both;
+  --animate-hero-lead: up .8s 4.1s cubic-bezier(.2,.8,.2,1) both;
+  --animate-hero-role: up .8s 4.18s cubic-bezier(.2,.8,.2,1) both;
+  --animate-hero-btns: up .8s 4.25s cubic-bezier(.2,.8,.2,1) both;
+  --animate-phone-a: pop 1s 4.3s cubic-bezier(.2,.8,.2,1) both, bob 6s 5.4s ease-in-out infinite;
+  --animate-phone-b: pop 1s 4.45s cubic-bezier(.2,.8,.2,1) both, bob 6s 6.2s ease-in-out infinite;
+  --animate-swap: swap 6s 5s infinite cubic-bezier(.6,0,.2,1);
+  --animate-dot: ring 1.6s ease-out infinite;
+  --animate-tap: tap .6s .1s;
+  --animate-rip: rip .65s ease-out forwards;
+  /* intro screen */
+  --animate-sp-out: spOut .9s 3.8s cubic-bezier(.7,0,.2,1) forwards;
+  --animate-sp-k: spL .9s .2s cubic-bezier(.2,.8,.2,1) both, spFl 3s 1.2s ease-in-out infinite;
+  --animate-sp-f: spR .9s .35s cubic-bezier(.2,.8,.2,1) both, spFl 3s 1.7s ease-in-out infinite reverse;
+  --animate-sp-ring: ring 1.8s 1.2s ease-out infinite;
+  --animate-sp-phone: spPh .9s .1s cubic-bezier(.2,.8,.2,1) both;
+  --animate-sp-name: up .7s 1.1s cubic-bezier(.2,.8,.2,1) both, shine 2s 1.4s ease-in-out both;
+  --animate-sp-sub: up .7s 1.25s cubic-bezier(.2,.8,.2,1) both;
+  --animate-sp-bar: spB 3.4s .2s ease-in-out both;
+  --animate-sp-term: up .5s .8s cubic-bezier(.2,.8,.2,1) both;
+  --animate-typing: typing .8s .9s steps(30) forwards, caret .5s step-end 5;
+  --animate-ok: up .4s 1.8s cubic-bezier(.2,.8,.2,1) both;
+  --animate-bar: spBar .5s var(--d) cubic-bezier(.2,.8,.2,1) both;
+  --animate-code: spC .9s var(--d) cubic-bezier(.2,.8,.2,1) both, spFl 4s calc(var(--d) + 1s) ease-in-out infinite;
+  --animate-drift-a: drift 8s ease-in-out infinite;
+  --animate-drift-b: drift 9s ease-in-out infinite reverse;
+
+  @keyframes up { from { opacity: 0; translate: 0 26px; } }
+  @keyframes pop { from { opacity: 0; translate: 0 60px; } }
+  @keyframes bob { 50% { translate: 0 -9px; } }
+  @keyframes swap { 0%, 40% { translate: 0 0; } 50%, 90% { translate: 0 -100%; } 100% { translate: 0 -200%; } }
+  @keyframes ring { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.45; } }
+  @keyframes tap { 40% { transform: scale(1.12); } }
+  @keyframes rip { to { transform: scale(1); opacity: 0; } }
+  @keyframes spOut { to { translate: 0 -100%; visibility: hidden; } }
+  @keyframes spL { from { opacity: 0; translate: -70px 0; rotate: -12deg; } }
+  @keyframes spR { from { opacity: 0; translate: 70px 0; rotate: 12deg; } }
+  @keyframes spFl { 50% { translate: 0 -9px; } }
+  @keyframes spPh { from { opacity: 0; scale: .7; translate: 0 40px; } }
+  @keyframes spBar { from { opacity: 0; scale: 0 1; } }
+  @keyframes spC { from { opacity: 0; translate: 0 20px; } }
+  @keyframes spB { from { transform: scaleX(0); } }
+  @keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @keyframes drift { 50% { translate: 7vmax 5vmax; } }
+  @keyframes typing { to { width: 30ch; } }
+  @keyframes caret { 50% { border-right-color: transparent; } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { @apply bg-bg font-body text-[1.0625rem] leading-[1.65] text-ink; }
+  :focus-visible { outline: 3px solid var(--fl); outline-offset: 3px; border-radius: 4px; }
+}
+
+@layer components {
+  .grid-bg { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 28px 28px; }
+  .hero-bg {
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--fl) 28%, transparent), transparent 45%),
+      radial-gradient(circle at 60% 95%, color-mix(in srgb, var(--kt) 28%, transparent), transparent 45%);
+    background-size: 28px 28px, 28px 28px, auto, auto;
   }
+  .splash-bg {
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      linear-gradient(100deg, color-mix(in srgb, var(--kt) 24%, var(--bg)) 30%, color-mix(in srgb, var(--fl) 24%, var(--bg)) 70%);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
+  }
+  .cross {
+    background-image: linear-gradient(to top right, transparent calc(50% - .75px), var(--line), transparent calc(50% + .75px)),
+      linear-gradient(to bottom right, transparent calc(50% - .75px), var(--line), transparent calc(50% + .75px));
+  }
+  .rip { @apply pointer-events-none absolute scale-0 animate-rip rounded-full opacity-30; background: var(--acc, var(--ink)); }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #splash { display: none; }
 }
